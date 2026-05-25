@@ -192,101 +192,175 @@ export default function TabNavigator() {
           height: 65,
           paddingBottom: 10,
           paddingTop: 5,
+          paddingHorizontal: 10,
         },
         tabBarActiveTintColor: "#ffffff",
         tabBarInactiveTintColor: "#93c5fd",
-        tabBarLabel: ({ color }) => (
-          <Text style={{ fontSize: 10, color }}>{route.name}</Text>
-        ),
+        tabBarLabel: ({ color }) => {
+          let label = route.name;
+          if (route.name === "LostFound") label = "Trace IT";
+          return <Text style={{ fontSize: 10, color }}>{label}</Text>;
+        },
       })}
     >
-      <Tab.Screen
-        name="Home"
-        component={HomeStack}
-        options={{
-          tabBarIcon: ({ color }) => (
-            <Ionicons name="home" size={24} color={color} />
-          ),
-          tabBarItemStyle: { flex: 0, width: 70, marginLeft: 10 },
-        }}
-      />
-      <Tab.Screen
-        name="Admin"
-        component={AdminStack}
-        options={{
-          tabBarIcon: ({ color }) => (
-            <Ionicons name="settings" size={24} color={color} />
-          ),
-          tabBarButton: isAdmin ? undefined : () => null,
-          tabBarItemStyle: { flex: 0, width: 58, marginLeft: "auto" },
-        }}
-      />
-      <Tab.Screen
-        name="Profile"
-        component={ProfileStack}
-        options={{
-          tabBarIcon: ({ color, focused }) => {
-            if (user?.profilePictureUrl) {
-              return (
-                <Image
-                  source={{ uri: user.profilePictureUrl }}
-                  style={{
-                    width: 26,
-                    height: 26,
-                    borderRadius: 13,
-                    borderWidth: focused ? 2 : 0,
-                    borderColor: "#ffffff",
-                  }}
-                />
-              );
-            }
-            return <Ionicons name="person" size={24} color={color} />;
-          },
-          tabBarItemStyle: { flex: 0, width: 58 },
-        }}
-      />
-      <Tab.Screen
-        name="Resources"
-        component={ResourcesStack}
-        options={{
-          tabBarIcon: ({ color }) => (
-            <Ionicons name="library" size={24} color={color} />
-          ),
-          tabBarItemStyle: { flex: 0, width: 58 },
-        }}
-      />
-      <Tab.Screen
-        name="Portfolio"
-        component={PortfolioStack}
-        options={{
-          tabBarIcon: ({ color }) => (
-            <Ionicons name="briefcase" size={24} color={color} />
-          ),
-          tabBarItemStyle: { flex: 0, width: 58 },
-        }}
-      />
-      <Tab.Screen
-        name="Events"
-        component={EventsStack}
-        options={{
-          tabBarIcon: ({ color }) => (
-            <Ionicons name="calendar" size={24} color={color} />
-          ),
-          tabBarItemStyle: { flex: 0, width: 58, marginRight: 5 },
-        }}
-      />
+      {isAdmin ? (
+        <>
+          <Tab.Screen
+            name="Home"
+            component={HomeStack}
+            options={{
+              tabBarIcon: ({ color }) => (
+                <Ionicons name="home" size={24} color={color} />
+              ),
+            }}
+          />
+          <Tab.Screen
+            name="Admin"
+            component={AdminStack}
+            options={{
+              tabBarIcon: ({ color }) => (
+                <Ionicons name="settings" size={24} color={color} />
+              ),
+            }}
+          />
+          <Tab.Screen
+            name="Resources"
+            component={ResourcesStack}
+            options={{
+              tabBarIcon: ({ color }) => (
+                <Ionicons name="library" size={24} color={color} />
+              ),
+            }}
+          />
+          <Tab.Screen
+            name="Portfolio"
+            component={PortfolioStack}
+            options={{
+              tabBarIcon: ({ color }) => (
+                <Ionicons name="briefcase" size={24} color={color} />
+              ),
+            }}
+          />
+          <Tab.Screen
+            name="Events"
+            component={EventsStack}
+            options={{
+              tabBarIcon: ({ color }) => (
+                <Ionicons name="calendar" size={24} color={color} />
+              ),
+            }}
+          />
+          <Tab.Screen
+            name="LostFound"
+            component={LostFoundStack}
+            options={{
+              tabBarIcon: ({ color }) => (
+                <Ionicons name="search" size={24} color={color} />
+              ),
+            }}
+          />
+          <Tab.Screen
+            name="Profile"
+            component={ProfileStack}
+            options={{
+              tabBarIcon: ({ color, focused }) => {
+                if (user?.profilePictureUrl) {
+                  return (
+                    <Image
+                      source={{ uri: user.profilePictureUrl }}
+                      style={{
+                        width: 26,
+                        height: 26,
+                        borderRadius: 13,
+                        borderWidth: focused ? 2 : 0,
+                        borderColor: "#ffffff",
+                      }}
+                    />
+                  );
+                }
+                return <Ionicons name="person" size={24} color={color} />;
+              },
+            }}
+          />
+        </>
+      ) : (
+        <>
+          <Tab.Screen
+            name="Home"
+            component={HomeStack}
+            options={{
+              tabBarIcon: ({ color }) => (
+                <Ionicons name="home" size={24} color={color} />
+              ),
+            }}
+          />
+          <Tab.Screen
+            name="Events"
+            component={EventsStack}
+            options={{
+              tabBarIcon: ({ color }) => (
+                <Ionicons name="calendar" size={24} color={color} />
+              ),
+            }}
+          />
+          <Tab.Screen
+            name="LostFound"
+            component={LostFoundStack}
+            options={{
+              tabBarIcon: ({ color }) => (
+                <Ionicons name="search" size={24} color={color} />
+              ),
+            }}
+          />
+          <Tab.Screen
+            name="Resources"
+            component={ResourcesStack}
+            options={{
+              tabBarIcon: ({ color }) => (
+                <Ionicons name="library" size={24} color={color} />
+              ),
+            }}
+          />
+          <Tab.Screen
+            name="Portfolio"
+            component={PortfolioStack}
+            options={{
+              tabBarIcon: ({ color }) => (
+                <Ionicons name="briefcase" size={24} color={color} />
+              ),
+            }}
+          />
+          <Tab.Screen
+            name="Profile"
+            component={ProfileStack}
+            options={{
+              tabBarIcon: ({ color, focused }) => {
+                if (user?.profilePictureUrl) {
+                  return (
+                    <Image
+                      source={{ uri: user.profilePictureUrl }}
+                      style={{
+                        width: 26,
+                        height: 26,
+                        borderRadius: 13,
+                        borderWidth: focused ? 2 : 0,
+                        borderColor: "#ffffff",
+                      }}
+                    />
+                  );
+                }
+                return <Ionicons name="person" size={24} color={color} />;
+              },
+            }}
+          />
+        </>
+      )}
       <Tab.Screen
         name="Announcements"
         component={AnnouncementsStack}
         options={{
           tabBarButton: () => null,
-        }}
-      />
-      <Tab.Screen
-        name="LostFound"
-        component={LostFoundStack}
-        options={{
-          tabBarButton: () => null,
+          tabBarItemStyle: { display: "none" },
         }}
       />
     </Tab.Navigator>

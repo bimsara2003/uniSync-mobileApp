@@ -1,9 +1,12 @@
 const jwt = require("jsonwebtoken");
-const User = require("../models/userModel");
+const User = require("../models/userModel").default;
 
 const protect = async (req, res, next) => {
   let token;
-  if (req.headers.authorization && req.headers.authorization.startsWith("Bearer")) {
+  if (
+    req.headers.authorization &&
+    req.headers.authorization.startsWith("Bearer")
+  ) {
     try {
       token = req.headers.authorization.split(" ")[1];
       const decoded = jwt.verify(token, process.env.JWT_SECRET);
@@ -34,7 +37,10 @@ const admin = (req, res, next) => {
 };
 
 const staff = (req, res, next) => {
-  if (req.user && (req.user.role.includes("STAFF") || req.user.role.includes("ADMIN"))) {
+  if (
+    req.user &&
+    (req.user.role.includes("STAFF") || req.user.role.includes("ADMIN"))
+  ) {
     next();
   } else {
     res.status(403).json({ message: "Not authorized as staff" });
@@ -42,7 +48,12 @@ const staff = (req, res, next) => {
 };
 
 const rep = (req, res, next) => {
-  if (req.user && (req.user.role.includes("REP") || req.user.role.includes("STAFF") || req.user.role.includes("ADMIN"))) {
+  if (
+    req.user &&
+    (req.user.role.includes("REP") ||
+      req.user.role.includes("STAFF") ||
+      req.user.role.includes("ADMIN"))
+  ) {
     next();
   } else {
     res.status(403).json({ message: "Not authorized" });

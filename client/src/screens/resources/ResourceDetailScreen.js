@@ -187,6 +187,14 @@ export default function ResourceDetailScreen({ route, navigation }) {
         >
           {resource.title}
         </Text>
+        {isOwner && resource.status !== "APPROVED" && (
+          <TouchableOpacity
+            onPress={() => navigation.navigate("EditResource", { resourceId: resource._id })}
+            style={{ marginLeft: 14 }}
+          >
+            <Ionicons name="create-outline" size={24} color="#1a3c6e" />
+          </TouchableOpacity>
+        )}
       </View>
 
       <ScrollView contentContainerStyle={{ padding: 20 }}>
