@@ -8,6 +8,10 @@
 
 **UniSync** is a premium, full-stack campus collaboration and student portfolio management mobile application designed to bridge the gap between academic progress, professional profiling, and daily campus operations. Developed as a collaborative group academic project, UniSync utilizes a powerful, scalable architecture consisting of a React Native (Expo) frontend and a robust Node.js/Express/MongoDB backend to offer students a modern, unified environment to manage their university journey.
 
+<div align="center">
+<img src="https://github.com/bimsara2003/uniSync-mobileApp/blob/main/assets/landing.PNG" width="400">
+</div>
+
 ---
 
 ## ✨ Core Modules & Features
